@@ -1,0 +1,410 @@
+
+/* =================================
+   ZYRA SOLUTION
+   Employee Login & Attendance System
+================================= */
+
+/* Global Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #080710, #17102b, #090714);
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* Login Page */
+
+.login-container {
+    width: 90%;
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(170, 120, 255, 0.3);
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(110, 50, 200, 0.2);
+    text-align: center;
+}
+
+/* Company Logo */
+
+.company-logo {
+    margin-bottom: 15px;
+}
+
+.company-logo img {
+    width: 130px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Company Name */
+
+h1 {
+    color: #d8c1ff;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    color: #aaa0bd;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+.login-container h2 {
+    margin: 30px 0 25px;
+    color: #ffffff;
+    font-size: 23px;
+}
+
+/* Input Fields */
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d5c7ed;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #59427e;
+    border-radius: 8px;
+    background: #1c1630;
+    color: #ffffff;
+    outline: none;
+    font-size: 14px;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #b17aff;
+    box-shadow: 0 0 8px rgba(177, 122, 255, 0.4);
+}
+
+.input-group input::placeholder {
+    color: #a39ab4;
+}
+
+.input-group select option {
+    background: #1c1630;
+    color: #ffffff;
+}
+
+/* Buttons */
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #7135c9, #a65bff);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #9a58f0, #c18aff);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(166, 91, 255, 0.35);
+}
+
+/* Footer */
+
+.footer {
+    margin-top: 25px;
+    color: #9389a6;
+    font-size: 11px;
+}
+
+
+/* =================================
+   EMPLOYEE DASHBOARD
+================================= */
+
+.dashboard-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Dashboard Header */
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(15, 10, 30, 0.95);
+    border-bottom: 1px solid #49336b;
+    gap: 15px;
+}
+
+.dashboard-header .company-logo img {
+    width: 85px;
+}
+
+.company-info {
+    flex: 1;
+}
+
+.company-info h1 {
+    font-size: 23px;
+}
+
+.company-info p {
+    color: #b9a4d9;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* Logout Button */
+
+.logout-btn {
+    width: auto;
+    min-width: 110px;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, #a52b54, #d84468);
+}
+
+.logout-btn:hover {
+    background: linear-gradient(90deg, #c13a62, #ed5b7e);
+}
+
+/* Dashboard Content */
+
+.dashboard-content {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.dashboard-content > h2 {
+    color: #ffffff;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.dashboard-content > p {
+    color: #aaa0bd;
+    margin-bottom: 30px;
+}
+
+/* Sections */
+
+.employee-details,
+.attendance-section,
+.snapshot-section,
+.time-section {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(160, 110, 220, 0.25);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.dashboard-content h3 {
+    color: #d4b7ff;
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+/* Employee Details */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.detail-card {
+    background: #211735;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 3px solid #a66aff;
+}
+
+.detail-card label,
+.attendance-card label {
+    display: block;
+    color: #b8a9cf;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.detail-card p {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Attendance Cards */
+
+.attendance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.attendance-card {
+    background: #211735;
+    padding: 22px;
+    border-radius: 10px;
+    text-align: center;
+    border-bottom: 3px solid #a66aff;
+}
+
+.attendance-card h2 {
+    color: #d7b8ff;
+    font-size: 23px;
+    margin-top: 10px;
+}
+
+/* Attendance Status */
+
+.status-section {
+    margin-top: 25px;
+    padding: 15px;
+    background: #211735;
+    border-radius: 8px;
+}
+
+.status-section label {
+    color: #c5b5dc;
+}
+
+#attendanceStatus {
+    color: #56df9a;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+/* 1 PM Snapshot */
+
+.snapshot-section p {
+    color: #c4b7d5;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+#snapshotStatus {
+    color: #b78aff;
+    font-size: 20px;
+}
+
+/* Date and Time */
+
+.time-section {
+    text-align: center;
+    color: #c6b5df;
+}
+
+/* Dashboard Footer */
+
+.dashboard-footer {
+    text-align: center;
+    padding: 20px;
+    color: #9589a8;
+    font-size: 12px;
+    border-top: 1px solid #49336b;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .dashboard-header {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-header .company-logo img {
+        width: 65px;
+    }
+
+    .company-info h1 {
+        font-size: 18px;
+    }
+
+    .logout-btn {
+        min-width: 90px;
+        padding: 10px;
+    }
+
+    .details-grid,
+    .attendance-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-content {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .dashboard-content > h2 {
+        font-size: 23px;
+    }
+
+    .login-container {
+        padding: 25px;
+        margin: 30px auto;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .dashboard-header {
+        padding: 15px;
+    }
+
+    .company-info h1 {
+        font-size: 15px;
+    }
+
+    .company-info p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .logout-btn {
+        min-width: 75px;
+        font-size: 11px;
+    }
+}
+
+
+/* Login feedback and responsive layout */
+.message { color: #ffb7c5; min-height: 20px; margin-top: 14px; font-size: 13px; }
+button:disabled { opacity: .65; cursor: wait; transform: none; }
+.dashboard-footer { text-align: center; color: #9389a6; padding: 20px; }
+@media (max-width: 700px) {
+  .details-grid, .attendance-grid { grid-template-columns: 1fr; }
+  .dashboard-header { flex-wrap: wrap; }
+  .company-info h1 { font-size: 18px; }
+  .dashboard-content { width: 92%; }
+  .login-container { padding: 25px 20px; }
+}

@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ZYRA SOLUTION | Employee Login</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .login-container {
+            max-width: 480px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            color: #172b4d;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .login-btn,
+        .logout-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            background: #174b91;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+        }
+
+        .login-btn:disabled,
+        .logout-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .company-logo {
+            text-align: center;
+        }
+
+        .company-logo img {
+            max-width: 100px;
+            height: auto;
+        }
+
+        .company-info {
+            text-align: center;
+        }
+
+        .company-info p {
+            margin-top: 5px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- Company Logo -->
+        <div class="company-logo">
+            <img src="logo.webp.jpeg" alt="ZYRA SOLUTION Logo">
+        </div>
+
+        <!-- Company Name -->
+        <div class="company-info">
+            <h1>ZYRA SOLUTION</h1>
+            <p>INNOVATE • LEARN • GROW</p>
+        </div>
+
+        <h2>Employee Attendance</h2>
+
+        <form id="loginForm">
+
+            <!-- Employee ID -->
+            <div class="input-group">
+                <label for="employeeId">Employee ID</label>
+                <input
+                    type="text"
+                    id="employeeId"
+                    name="employeeId"
+                    placeholder="Enter Employee ID"
+                    required>
+            </div>
+
+            <!-- Employee Name -->
+            <div class="input-group">
+                <label for="employeeName">Employee Name</label>
+                <input
+                    type="text"
+                    id="employeeName"
+                    name="employeeName"
+                    placeholder="Enter Employee Name"
+                    required>
+            </div>
+
+            <!-- Department -->
+            <div class="input-group">
+                <label for="organizationDepartment">
+                    Organization Department
+                </label>
+
+                <select
+                    id="organizationDepartment"
+                    name="organizationDepartment"
+                    required>
+
+                    <option value="">Select Department</option>
+                    <option value="Technical">Technical</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Operations">Operations</option>
+                    <option value="Human Resources">Human Resources</option>
+                    <option value="Project Management">Project Management</option>
+                    <option value="Director">Director</option>
+                    <option value="CEO">CEO</option>
+                    <option value="Audit">Audit</option>
+                    <option value="Sales and Marketing">Sales and Marketing</option>
+                    <option value="Social Media">Social Media</option>
+
+                </select>
+            </div>
+
+            <!-- Login Button -->
+            <button
+                type="submit"
+                id="loginButton"
+                class="login-btn">
+                LOGIN
+            </button>
+
+            <!-- Logout Button -->
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-btn">
+                LOGOUT
+            </button>
+
+            <p id="message" class="message"></p>
+
+        </form>
+
+        <footer>
+            © 2026 ZYRA SOLUTION. All Rights Reserved.
+        </footer>
+
+    </div>
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+
+        // EMPLOYEE LOGIN
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const loginButton = document.getElementById("loginButton");
+
+            const employeeId =
+                document.getElementById("employeeId").value.trim();
+
+            const employeeName =
+                document.getElementById("employeeName").value.trim();
+
+            const organizationDepartment =
+                document.getElementById("organizationDepartment").value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "LOGGING IN...";
+            message.textContent = "";
+
+            try {
+
+                const response = await fetch("/api/login", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    credentials: "include",
+
+                    body: JSON.stringify({
+                        employeeId,
+                        employeeName,
+                        organizationDepartment
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Login failed.");
+                }
+
+                message.style.color = "green";
+                message.textContent = "Login successful!";
+
+                window.location.href = "dashboard.html";
+
+            } catch(error) {
+
+                message.style.color = "red";
+                message.textContent = error.message;
+
+            } finally {
+
+                loginButton.disabled = false;
+                loginButton.textContent = "LOGIN";
+
+            }
+
+        });
+
+
+        // EMPLOYEE LOGOUT
+        document.getElementById("logoutButton")
+            .addEventListener("click", async function() {
+
+                const employeeId =
+                    document.getElementById("employeeId").value.trim();
+
+                if (!employeeId) {
+                    message.style.color = "red";
+                    message.textContent =
+                        "Enter your Employee ID to logout.";
+                    return;
+                }
+
+                if (!confirm("Are you sure you want to logout?")) {
+                    return;
+                }
+
+                const logoutButton =
+                    document.getElementById("logoutButton");
+
+                logoutButton.disabled = true;
+                logoutButton.textContent = "LOGGING OUT...";
+
+                try {
+
+                    const response = await fetch("/api/logout", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        credentials: "include",
+
+                        body: JSON.stringify({
+                            employeeId
+                        })
+
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.message || "Logout failed.");
+                    }
+
+                    message.style.color = "green";
+                    message.textContent =
+                        "Logout successful! Working hours: " +
+                        data.workingHours;
+
+                    loginForm.reset();
+
+                } catch(error) {
+
+                    message.style.color = "red";
+                    message.textContent = error.message;
+
+                } finally {
+
+                    logoutButton.disabled = false;
+                    logoutButton.textContent = "LOGOUT";
+
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

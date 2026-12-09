@@ -1,0 +1,27 @@
+{
+  "name": "zyra-employee-management",
+  "version": "1.0.0",
+  "description": "ZYRA SOLUTION Employee Login and Attendance Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-excel": "node create-attendance.js"
+  },
+  "keywords": [
+    "zyra",
+    "employee-management",
+    "attendance",
+    "login",
+    "logout",
+    "excel"
+  ],
+  "author": "ZYRA SOLUTION",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "exceljs": "^4.4.0",
+    "express": "^4.22.3",
+    "express-session": "^1.19.0"
+  }
+}
